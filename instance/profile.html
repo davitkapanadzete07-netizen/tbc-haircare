@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>ჩემი პროფილი - HAIRCARE HUB</title>
+    <style>
+        body {
+            background-color: #111;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .main-content {
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .profile-container, .error-container {
+            display: inline-block;
+            border: 1px solid #d4af37;
+            padding: 40px;
+            border-radius: 12px;
+            background-color: #1a1a1a;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+        }
+        .error-container {
+            border-color: #ff3333;
+            box-shadow: 0 6px 20px rgba(255, 51, 51, 0.15);
+        }
+        .profile-header {
+            border-bottom: 2px solid #4a148c;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .profile-header h2 {
+            color: #d4af37;
+            margin: 0;
+            font-size: 26px;
+        }
+        .info-row {
+            margin: 12px 0;
+            font-size: 16px;
+            text-align: left;
+        }
+        .info-label {
+            color: #aaa;
+            font-weight: bold;
+        }
+        .orders-section {
+            margin-top: 30px;
+            text-align: left;
+        }
+        .orders-section h3 {
+            color: #d4af37;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+        .order-card {
+            background-color: #222;
+            border: 1px solid #444;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.2s;
+            margin-top: 20px;
+        }
+        .btn-purple { background-color: #4a148c; }
+        .btn-purple:hover { background-color: #6a1b9a; }
+        .btn-red { background-color: #c62828; display: block; text-align: center; }
+        .btn-red:hover { background-color: #b71c1c; }
+    </style>
+</head>
+<body>
+
+<nav style="display: flex; align-items: center; justify-content: space-between; padding: 15px 30px; background-color: #1a1a1a; border-bottom: 1px solid #333;">
+    <a href="https://www.tbcbank.ge/web/ka/web/guest/education" target="_blank" style="display: flex; align-items: center;">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOYAAACUCAMAAACwXqVDAAAAk1BMVEX///8Are////0Aq+////tlZmgAqe4Ap+5oaWtiY2X7+/utrq8Ao+6hoqP4+PgAre2+vr/Fxcbv7+9xcnRcXV9XWFvs9vubnJ3H6/np6enLy8ySk5Ta2tuGh4jQ7Pjg8vpVvfB+f4BjwvG13/dzxPKd1vUAn+49tvCT0vWCy/TC5vmn3ffw/Pw1uvFpx/Hl+PuU2fRearHRAAAHa0lEQVR4nO2baZeiOBSG4UJI2MQCxA1BRQpZavn/v25uopSo9FRN9/RROHm/iCRYebxrkFIUKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpqYcKdF0H0BWAR6/k7woaNUNOfdyYoBdqqieFkY2aE2qngKakBq30R6/lLyrVtHdIC8NT1WS08QnWXjNqqFRNVY23aKwBCjniJVAZKoqW48QESArEbCCjqlA9RrcFTD3orR5Y+QnTKBJlfJwAmad5xhai8mxN7TBGc6Z7jUekEh2ME6bq5ePjhJzT0RoijvvltuOSri88julUSrptrakaZTOudAvRQUSkk0IHU1PrUTVD0FYR56OLyd12RNYEbPBOAek0EHUw0W2jRy/u/xNASb0TJlxjqlo1HnPqVUv2qlw5LXfbZhycgMYsWjJHubGmSo/jKJ6g6J9U/cLstAdnzo9R9HygNG0/oGrcmiW9wtTeRlE7Qe94aQ+m6tSjwMw6SK+K0u5QOmloDFko2mody2HXk91gatr7o9f4xwI4XuUbtFt1nYKQ06uGnm0hKTrG9JwPxFRv5W2H7rZN2bWd56SKwu+VXFNqaj5wzKprTMTEHWbaDdaz227TRy/0T4TV46YXyDAnlbfBiZzHIZsTbuOQ5vw+wm1FQcxiMVzO2/6Vb7xuCullIBroDhvNkzm3OG/Y4l7Ha8tZPXq9vys98u54PHHD5D44VW0/UHMC5HfGVFVA1ff4PDsNsoUH5aPPNz8QszkaPcm2iAa4I0Oa9/uMqhop2gyivNDuvgOjhuH1fAApVb17zAb47QR9kW9vLaqpzQAx9X1PojG2YowrzQ7a1Rfh0XJ4SQiSnshUX7s/J0RJqV75Nf142HJ/V3DfueJ287pF1620NDqgxuA2nlDdx6XqfKJX6uivdb3Q+QFO/Hh3Onfhh/VEAoZejzGNTBfZp3AodV7f6ghEOvq4JCOvGFbthOzamJrozjEvKU1NNTFmULqvMLeiURdvmiG+FUMd1AND0Nz0c9j2bHn2gbTsdEaGU9SphTa18vNWW9taQ+LMbto5wyv5AzKQFDc3aZ0iTxBUTw6quMIbUI9wt5s2iowbLaq9u1qqOd4xAV1vsjc+ZuwH87wQ6NWVMTVa8gwKi0NfKVU1rUBQgOR0n3owDyTw1ryDQYusQXNFx6KnLTqDbvMI9CijGpozHQimklzSrKcaxxSzqV5t75v1yyzN22K1URYe9dT60cv/oayctpyeUyQWdgLN+68ZW73jvjrdUmObDqO1vfxQSzX+xBooffvLHtddYCY6ODQbRnRWp9KI9vsUz3zX9AeQXK8leveRvg0hOsHiCcjA/PmJmQeiyuu5VdIvj75FnHMIrRBYaD2v2NcN31TWBf0+Ki+cRpHo1jGzHg3xA+lNXua8UEZVziF7tiq/Fn9SaBihqYh2vEnqg/dfLNlyHofSBWGzV+Vlof0w8QidTa4ZdDhdULpXqUMN1I+siekKp+IelPKQjgZCKYyZH8vDflsUhedpCHARp+m+w610sd0fymNeV2maRoPaiFlcURQ1Uas0SZJqsVhUKHxZJGmSfg1GfPqj1/wnEk0Q32kC/58plHI6EPcwxd2UwWScf5FIJ3B95qZgwOj/MU5KSkpKSkpKSkpK6lHylz5/sXz/a/848ZeT9vh6V3meLLan17uUziVPqNier+dT31q567W7Eqcm/Hg+XYo3U9d9uZq8tmM8slZzN+58zMrFj7G7Z55K8YaYYcjm08AMTRLwdU6mAZ4jbC0456a5W54nrwKznTWxZ+H08jHiEpNsnpTTnxO2s9chC8ydGzCyw3NxwMy1zRhx+Yx4FrDNmZMxtnF3jAQc0yQXzHjDzI29I2TuH4LiW8U7FiytiUsYGmKJnEvFsk3TnijL2ZkOD4h9moynfGW5ZrP4BnPKyHpi4fXB6jEc3+iFmHPMHKuQ8JcdY7Hiu2TGfe9rzdOQuSLbTE3GDWwzdNdrTPxm8M1kbpKXvr/ycL2YpjvhdiL8ZcPIivuxwNwQgWkhNlsLX7RbTNNtMePpFOdarhni3In75JjLX2JO3JmJYSqIL5h2i4mJCMPZsskZ0xwopmuyYMOzTtyLGTOGI4PHXO5Y+LKM5yTErNSDiZfguaFg9sSmteOYKywuOC0mBMOzD3MVsk0nNp8Vkwm+ODRd65JpQ44ZsJ3AxCKJvnnGnOMbl2da64zJ6w63M+ebYBF+TkyOMeERKEpjWzdDXKxlsl3M62o44UYnrs8tt8aBOfdQaxqKLwiLzAYNTNDAyuScnJ9P/hqX6a5PNRLLOxNMpm0p/oyXER8NvLGxP+Kd3clyPrYHwgGCYG3P8RIEfAkIwvqMPWu3h20qwR4u5EH3gh3b6RTSvMxMcc4kYlx0RDMiDGwGlmhqGVfIvQHPmTzCzSdt9nBta0bMnfA1NxCtu48m8pV5sBEnsbcnJLDFJssOdlPs0gPR/sBqx0fEsSUutc8jT6rvfqe8H253mvdXyp/KpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSk/qr+AYNdiRxiWX26AAAAAElFTkSuQmCC" alt="TBC Education" style="height: 35px; width: auto;">
+    </a>
+     <ul style="display: flex; list-style: none; gap: 20px; padding: 0; margin: 0; align-items: center;">
+        <li><a href="index.html" style="text-decoration: none; color: gold;">მთავარი</a></li>
+        <li><a href="shop.html" style="text-decoration: none; color: gold;">მაღაზია</a></li>
+        <li><a href="/my-profile" style="text-decoration: none; color: gold; font-weight: bold;">ჩემი პროფილი</a></li>
+    </ul>
+</nav>
+
+<div class="main-content">
+
+    {% if registered == False %}
+        <div class="error-container">
+            <h2 style="color: #ff3333; margin-top: 0;">🔒 წვდომა უარყოფილია</h2>
+            <p style="font-size: 18px; font-weight: bold; margin: 15px 0;">სამწუხაროდ რეგისტრაცია არ გაქვთ გავლილი!</p>
+            <p style="color: #aaa; font-size: 14px; margin-bottom: 20px;">პროფილის სანახავად გთხოვთ ჯერ გაიაროთ რეგისტრაცია.</p>
+            <a href="registracia.html" class="btn btn-purple">რეგისტრაციის გვერდზე გადასვლა</a>
+        </div>
+
+    {% else %}
+        <div class="profile-container">
+            <div class="profile-header">
+                <h2>მოგესალმებით, {{ username }}! 👋</h2>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">სტატუსი:</span>
+                <span style="color: #4caf50; font-weight: bold;"> ონლაინ (აქტიური წევრი)</span>
+            </div>
+
+            <div class="orders-section">
+                <h3>🛍️ ჩემი შეკვეთების ისტორია</h3>
+                {% if orders %}
+                    {% for order in orders %}
+                    <div class="order-card">
+                        <strong>პროდუქტი:</strong> {{ order.product_name }}<br>
+                        <strong>ფასი:</strong> {{ order.product_price }} GEL<br>
+                        <strong>გადახდა:</strong> {{ order.payment_method }}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p style="color: #aaa; font-style: italic;">თქვენ ჯერ არ გაქვთ შეკვეთები.</p>
+                {% endif %}
+            </div>
+
+            <a href="/logout" class="btn btn-red">სისტემიდან გამოსვლა</a>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
